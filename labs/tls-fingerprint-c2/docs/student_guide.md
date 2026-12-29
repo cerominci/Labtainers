@@ -52,6 +52,35 @@ which can see every ClientHello.
 
 ## Setup
 
+You need a Linux host with Docker and Labtainers installed (see the Labtainers
+documentation). On an x86 host nothing else is needed.
+
+**Apple Silicon (ARM) host only.** Labtainers images are x86, so they run under
+qemu emulation. Use an Ubuntu ARM VM (e.g. Parallels or UTM, at least 4 GB RAM),
+install Docker and Labtainers in it, then register the x86 emulator:
+
+```
+sudo apt purge -y qemu-user-static      # if installed; it conflicts with the next step
+docker run --privileged --rm tonistiigi/binfmt --install amd64
+docker run --rm --platform linux/amd64 alpine uname -m    # must print x86_64
+```
+
+The emulator registration is lost on reboot; run the `--install` line again
+after each restart of the VM. If Docker reports a certificate error, check the
+VM clock with `date` and enable the VM's time sync. Building and starting the
+lab under emulation is slow; allow several minutes.
+
+**Start the lab.** From the `labtainer-student` directory:
+
+```
+rebuild tls-fingerprint-c2
+```
+
+The first run builds the four containers and then starts the lab; later
+starts can use `labtainer tls-fingerprint-c2`. Enter your e-mail when asked.
+If you update the lab files later, use `rebuild -f tls-fingerprint-c2`.
+When you are done: `stoplab`.
+
 When the lab starts, the webserver and c2server come up automatically and the
 workstation begins generating benign HTTPS traffic in the background. You drive
 the attack from the **workstation** terminal and the defense from the two

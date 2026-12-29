@@ -116,7 +116,7 @@ can be added the same way; interval alone already prevents a single shared
 ## Known limitations / troubleshooting
 
 **Apple Silicon (ARM) hosts.** Labtainers images are x86; on an ARM host they
-run under qemu user-mode emulation (`binfmt_misc`). qemu does not translate
+run under qemu user-mode emulation (`binfmt_misc`; set up with `docker run --privileged --rm tonistiigi/binfmt --install amd64`, repeated after each reboot, as in the student guide's Setup). qemu does not translate
 the kernel interfaces used by `iptables` (legacy socket options and
 nf_tables netlink), by `ip rule`/`ip route` changes, or by `tcpdump`'s BPF
 capture. The lab handles this: `detector.py --block` falls back to
